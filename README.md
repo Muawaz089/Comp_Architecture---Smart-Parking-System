@@ -12,6 +12,17 @@ A small model car park that detects which slots are occupied, shows the number o
 - Barriers stay open for 3 seconds
 - Live sensor readings on the Serial Monitor
 
+## Entry and exit gates
+
+The exit gate has its own ultrasonic sensor and servo, separate from the entry gate.
+
+| Gate | Ultrasonic TRIG / ECHO | Servo signal | Range | Opens when |
+|---|---|---|---|---|
+| Entry | D12 / D13 | D11 | 4 cm | A car is detected and a slot is free |
+| Exit | A0 / A1 | A2 | 5 cm | A car is detected, even if parking is full |
+
+The free slot count comes from the IR sensors, so it goes up when a car leaves its slot.
+
 ## How it works
 
 The Arduino repeats one loop:
